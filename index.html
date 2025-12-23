@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>A Letter for Rani 💌</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+/* ===== COLORFUL ENVELOPE ===== */
+.envelope-container{
+  position:absolute;
+  width:320px;
+  height:220px;
+  cursor:pointer;
+  z-index:5;
+}
+
+.envelope{
+  position:relative;
+  width:100%;
+  height:100%;
+  background:linear-gradient(145deg,#ffb3d9,#ff99c8,#ff80b3);
+  border-radius:14px;
+  overflow:hidden;
+}
+
+.flap{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  clip-path:polygon(0 0,100% 0,50% 55%);
+  background:linear-gradient(145deg,#ffa3c0,#ff80aa,#ff6695);
+  transform-origin:top;
+  transition:transform 1.4s ease;
+}
+
+.envelope.open .flap{
+  transform:rotateX(180deg);
+}
+
+.envelope-body{
+  position:absolute;
+  inset:0;
+  border-radius:14px;
+}
+
+/* ===== CARD ===== */
+.card{
+  position:relative;
+  z-index:2;
+  background:rgba(255,255,255,0.18);
+  backdrop-filter:blur(18px);
+  border-radius:28px;
+  padding:36px;
+  width:90%;
+  max-width:420px;
+  text-align:center;
+  box-shadow:0 25px 60px rgba(255,105,180,.45);
+  opacity:0;
+  transform:translateY(40px);
+  transition:all 1.5s ease;
+}
+
+.card.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+h1{
+  color:#fff;
+  font-size:2.2rem;
+  text-shadow:0 0 18px #ff69b4;
+}
+
+h2{
+  color:#ffe6f0;
+  margin:8px 0 18px;
+}
+
+/* ===== PHOTO FRAME ===== */
+.photo-frame{
+  position:relative;
+  width:100%;
+  height:260px;
+  margin-bottom:22px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.photo{
+  position:absolute;
+  width:85%;
+  height:100%;
+  background:#fff;
+  padding:10px;
+  border-radius:16px;
+  box-shadow:0 18px 40px rgba(0,0,0,.25);
+  opacity:0;
+  transform:scale(.98);
+  transition:opacity 1.2s ease, transform 1.2s ease;
+}
+
+.photo.active{
+  opacity:1;
+  transform:scale(1);
+}
+
+.photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:12px;
+}
+
+/* ===== BUTTON ===== */
+.btn{
+  padding:12px 28px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(135deg,#ff5fa2,#ff85c1);
+  color:#fff;
+  cursor:pointer;
+  margin-top:10px;
+  box-shadow:0 10px 25px rgba(255,105,180,.6);
+  transition:.3s;
+}
+
+.btn:hover{
+  transform:scale(1.08);
+}
+
+/* ===== HEARTS ===== */
+.heart{
+  position:absolute;
+  font-size:20px;
+  animation:float 6s linear infinite;
+  opacity:.85;
+}
+
+@keyframes float{
+  from{transform:translateY(100vh) scale(.4)}
+  to{transform:translateY(-10vh) scale(1.2)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ENVELOPE -->
+<div class="envelope-container" onclick="openLetter()">
+  <div class="envelope" id="envelope">
+    <div class="flap"></div>
+    <div class="envelope-body"></div>
+  </div>
+</div>
+
+<!-- CARD -->
+<div class="card" id="card">
+  <h1>Happy Birthday 🎂</h1>
+  <h2>Rani 💖</h2>
+
+  <div class="photo-frame">
+    <div class="photo active"><img src="rani1.jpg"></div>
+    <div class="photo"><img src="rani2.jpg"></div>
+    <div class="photo"><img src="rani3.jpg"></div>
+  </div>
+
+  <p style="color:#fff;line-height:1.7;margin-bottom:18px">
+    This isn’t just a birthday wish.  
+    It’s a reminder of how softly you change the world around you ✨
+  </p>
+
+  <!-- SEND LOVE BUTTON -->
+  <button class="btn" onclick="sendLove()">Send Love 💕</button>
+</div>
+
+<audio id="music" src="music.mp3" loop></audio>
+
+<script>
+let opened=false;
+const photos=document.querySelectorAll(".photo");
+let current=0;
+
+setInterval(()=>{
+  photos[current].classList.remove("active");
+  current=(current+1)%photos.length;
+  photos[current].classList.add("active");
+},3500);
+
+function openLetter(){
+  if(opened) return;
+  opened=true;
+
+  document.getElementById("envelope").classList.add("open");
+
+  setTimeout(()=>{
+    document.querySelector(".envelope-container").style.opacity="0";
+    document.querySelector(".envelope-container").style.pointerEvents="none";
+  },900);
+
+  setTimeout(()=>{
+    document.getElementById("card").classList.add("show");
+    document.getElementById("music").play();
+  },1300);
+}
+
+function sendLove(){
+  for(let i=0;i<28;i++){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💗";
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDuration=(Math.random()*3+3)+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  }
+}
+</script>
+
+</body>
+</html>
